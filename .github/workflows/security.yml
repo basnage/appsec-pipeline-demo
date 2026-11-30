@@ -57,7 +57,7 @@ jobs:
         # --redact keeps the secret values out of logs and the SARIF report
         run: gitleaks git --redact --report-format sarif --report-path gitleaks.sarif --exit-code 0 .
 
-      - uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+      - uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
         with:
           sarif_file: gitleaks.sarif
           category: gitleaks
@@ -97,7 +97,7 @@ jobs:
           opengrep scan --config rules/python-flask.yaml --exclude rules \
             --sarif-output=opengrep.sarif .
 
-      - uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+      - uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
         with:
           sarif_file: opengrep.sarif
           category: opengrep
@@ -134,13 +134,13 @@ jobs:
         run: trivy config --format sarif --output trivy-iac.sarif .
 
       - name: Upload dependency results
-        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+        uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
         with:
           sarif_file: trivy-fs.sarif
           category: trivy-dependencies
 
       - name: Upload IaC results
-        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+        uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
         with:
           sarif_file: trivy-iac.sarif
           category: trivy-iac
@@ -179,7 +179,7 @@ jobs:
         run: trivy image --format sarif --output trivy-image.sarif "$IMAGE"
 
       - name: Upload image results
-        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+        uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
         with:
           sarif_file: trivy-image.sarif
           category: trivy-image
@@ -252,7 +252,7 @@ jobs:
           GH_TOKEN: ${{ github.token }} # enables online checks (impostor commits, known-vulnerable actions)
         run: zizmor --format sarif .github/ > zizmor.sarif || true
 
-      - uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+      - uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
         with:
           sarif_file: zizmor.sarif
           category: zizmor
